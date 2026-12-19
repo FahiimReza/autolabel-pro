@@ -1,0 +1,21 @@
+# Install PyTorch with CUDA support first (adjust cu124 to match your driver):
+# pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124
+
+pydantic>=2.7.0
+pyyaml>=6.0.1
+typer>=0.12.0
+rich>=13.7.0
+numpy>=1.26.0
+opencv-python>=4.9.0
+pillow>=10.3.0
+imagehash>=4.3.1
+pyarrow>=16.0.0
+pandas>=2.2.0
+scikit-learn>=1.5.0
+supervision>=0.22.0
+ensemble-boxes>=1.0.9
+transformers>=4.44.0
+ultralytics>=8.3.0
+pycocotools>=2.0.7
+gradio>=5.0.0
+pytest>=8.2.0

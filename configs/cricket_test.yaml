@@ -1,0 +1,140 @@
+project:
+  name: cricket_test_v1
+  input_dir: ./data/gui_selected_input
+  output_dir: ./data/annotated_output_cricket
+  workspace_dir: ./workspace_cricket
+  gold_dir: ./gold
+  gold_mask_dir: ./gold_mask
+  device: cuda:0
+  fp16: true
+ontology:
+  classes:
+    person:
+      prompts:
+      - person
+      - cricketer
+      - batter
+      - bowler
+      - wicketkeeper
+      - umpire
+      - fielder
+      final: person
+    cricket_ball:
+      prompts:
+      - cricket ball
+      - red ball
+      - white ball
+      - leather ball
+      final: cricket_ball
+    stumps:
+      prompts:
+      - cricket stumps
+      - wickets
+      - stumps
+      - bails
+      final: stumps
+    cricket_bat:
+      prompts:
+      - cricket bat
+      - wooden bat
+      - willow bat
+      final: cricket_bat
+    leg_pad:
+      prompts:
+      - cricket leg pads
+      - batting pads
+      - wicketkeeping pads
+      final: leg_pad
+ingest:
+  blur_threshold: auto
+  dedup_hamming_distance: 4
+  temporal_min_gap_frames: 3
+  group_by: source
+gold:
+  target_images: 400
+  cv_folds: 5
+  final_test_fold: true
+  mask_subset_images: 75
+  bootstrap_samples: 1000
+  bootstrap_by: group_id
+models:
+  yoloe:
+    enabled: true
+    weights: yoloe-26l-seg.pt
+    conf_threshold: 0.15
+  grounding_dino:
+    enabled: true
+    model_id: IDEA-Research/grounding-dino-base
+    box_threshold: 0.2
+    text_threshold: 0.18
+    max_prompt_tokens: 200
+  detector_c:
+    enabled: true
+    backend: owlv2
+    model_id: google/owlv2-base-patch16-ensemble
+    conf_threshold: 0.15
+  sam3_verifier:
+    enabled: true
+    weights: sam3.pt
+    tighten_boxes: true
+    save_polygons: true
+    reuse_stage4_masks: true
+  crop_verifier:
+    enabled: false
+    model_id: google/siglip-base-patch16-224
+    margin_ratio: 0.1
+calibration:
+  method: platt
+  per_class: true
+  min_class_samples: 50
+  fallback: global
+consensus:
+  fuse_before_ontology_mapping: true
+  iou_threshold: 0.5
+  min_models_agree: 2
+  solo_override_prob: 0.9
+  model_weights: tuned
+  min_box_area_ratio: 0.0001
+  max_box_area_ratio: 0.9
+verification:
+  min_box_mask_iou: 0.65
+  min_mask_area_ratio: 0.25
+  min_largest_component: 0.75
+combiner:
+  type: logistic
+  regularization_c: 1.0
+  features:
+  - oof_model_probs
+  - n_agree
+  - iou_spread
+  - mask_metrics
+  - crop_prob
+  - box_area
+  - class
+  fit_with: nested_grouped_cv
+tiering:
+  target_precision: 0.92
+  auto_accept_score: 0.28
+  auto_reject_score: 0.1
+  review_budget_pct: 10.0
+  review_ranking: unblock_images_first
+  overflow_policy: hold_image
+  yolo_mask_ignore_pixels: false
+  zero_det_audit_pct: 5.0
+  accept_audit_pct: 2.0
+  min_recall_floor: 0.8
+  max_boxes_per_image: auto
+split:
+  train_val_split: 0.85
+  group_by: group_id
+export:
+  formats:
+  - yolo
+  - coco
+  audit_sample_count: 25
+  review_target: cvat
+  skip_export_hold: true
+selftrain:
+  enabled: true
+  model: yolo11m.pt
+  max_rounds: 2

@@ -1,0 +1,89 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+*.egg
+.eggs/
+dist/
+build/
+pip-wheel-metadata/
+.venv/
+venv/
+env/
+ENV/
+
+# Tooling caches
+.cache/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+
+# Secrets / local environment
+.env
+.env.*
+*.pem
+*.key
+
+# Model weights & serialized models (fetch externally, see docs/WEIGHTS_AND_DATA.md)
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.ts
+*.tflite
+*.bin
+*.torchscript
+/models/
+/weights/
+/checkpoints/
+
+# Media (videos, frames, previews)
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.webm
+*.flv
+*.m4v
+*.wmv
+
+# Local datasets, workspaces, runs and generated artifacts
+data/
+gold/
+gold_mask/
+workspace/
+workspace_*/
+sample_output/
+output/
+outputs/
+runs/
+mlruns/
+wandb/
+*.parquet
+*.npz
+*.npy
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+*.log
+
+# Local backup of pre-clean git history
+.git.old*/
+
+# OS & IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+Desktop.ini
